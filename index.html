@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TextKit Online — Free Word Counter, Case Converter & Password Generator</title>
-  <meta name="description" content="Free online word counter, character counter, text case converter, and cryptographically secure password generator. Fast, private, and runs 100% in your browser." />
+  <title>TextKit Online — Free Word Counter, JSON Formatter, Base64 & Password Tools</title>
+  <meta name="description" content="Free online word counter, case converter, password generator, JSON formatter, Base64 encoder/decoder, Lorem Ipsum generator, and text cleaner. Runs 100% in your browser." />
   <style>
     :root {
       --bg: #0f172a;
@@ -14,6 +14,8 @@
       --accent: #38bdf8;
       --accent-hover: #0284c7;
       --border: #334155;
+      --success: #22c55e;
+      --error: #ef4444;
     }
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
     body {
@@ -23,7 +25,7 @@
       line-height: 1.6;
       padding: 20px;
     }
-    .container { max-width: 860px; margin: 0 auto; }
+    .container { max-width: 900px; margin: 0 auto; }
     nav {
       display: flex;
       justify-content: space-between;
@@ -34,7 +36,7 @@
       flex-wrap: wrap;
       gap: 10px;
     }
-    .logo { font-weight: 800; font-size: 1.3rem; color: var(--accent); text-decoration: none; }
+    .logo { font-weight: 800; font-size: 1.3rem; color: var(--accent); text-decoration: none; cursor: pointer; }
     .nav-links a {
       color: var(--muted);
       text-decoration: none;
@@ -66,15 +68,16 @@
     .card h2 { margin-top: 0; font-size: 1.25rem; color: var(--accent); }
     textarea {
       width: 100%;
-      min-height: 160px;
+      min-height: 140px;
       background: #0f172a;
       color: var(--text);
       border: 1px solid var(--border);
       border-radius: 8px;
       padding: 12px;
-      font-size: 1rem;
+      font-size: 0.98rem;
       resize: vertical;
     }
+    textarea.code { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.92rem; }
     .stats {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
@@ -90,34 +93,37 @@
     }
     .stat-box span {
       display: block;
-      font-size: 1.4rem;
+      font-size: 1.35rem;
       font-weight: bold;
       color: var(--accent);
     }
-    .btn-group { display: flex; flex-wrap: wrap; gap: 8px; }
+    .btn-group { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
     button {
       background: var(--accent);
       color: #0f172a;
       border: none;
-      padding: 9px 15px;
+      padding: 9px 14px;
       border-radius: 6px;
       font-weight: 600;
       cursor: pointer;
     }
     button:hover { background: var(--accent-hover); color: #fff; }
     button.secondary { background: #334155; color: var(--text); }
-    .pw-row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
-    input[type="text"] {
-      flex: 1;
-      min-width: 220px;
+    button.secondary:hover { background: #475569; }
+    .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    input[type="text"], input[type="number"] {
       background: #0f172a;
       border: 1px solid var(--border);
       color: var(--text);
-      padding: 10px;
+      padding: 9px 10px;
       border-radius: 6px;
-      font-family: monospace;
-      font-size: 1rem;
+      font-size: 0.95rem;
     }
+    input[type="text"] { flex: 1; min-width: 220px; font-family: monospace; }
+    input[type="number"] { width: 75px; }
+    .status-msg { margin-top: 8px; font-size: 0.9rem; font-weight: 600; }
+    .ok { color: var(--success); }
+    .err { color: var(--error); }
     .info-section h3 { color: var(--text); margin-bottom: 6px; }
     .info-section p { color: var(--muted); font-size: 0.95rem; }
     .page-section { display: none; }
@@ -145,41 +151,76 @@
       </div>
     </nav>
 
-    <!-- ANA SAYFA (ARAÇLAR) -->
     <div id="home" class="page-section active">
       <header>
-        <h1>Free Online Text & Security Utilities</h1>
-        <p>Instant word counting, text case formatting, and secure password generation — 100% client-side.</p>
+        <h1>Free Online Text, Data & Security Utilities</h1>
+        <p>Instant text formatting, JSON tools, Base64 conversion, Lorem Ipsum, and password generation — 100% client-side.</p>
       </header>
 
       <div class="ad-slot">Advertisement Space (Top Banner)</div>
 
       <section class="card">
-        <h2>1. Word Counter & Text Case Converter</h2>
+        <h2>1. Word Counter, Case Converter & Text Cleaner</h2>
         <textarea id="textInput" placeholder="Type or paste your text here..."></textarea>
         <div class="stats">
           <div class="stat-box"><span id="wordCount">0</span>Words</div>
           <div class="stat-box"><span id="charCount">0</span>Characters</div>
           <div class="stat-box"><span id="charNoSpace">0</span>No Spaces</div>
+          <div class="stat-box"><span id="lineCount">0</span>Lines</div>
           <div class="stat-box"><span id="readTime">0 min</span>Read Time</div>
         </div>
         <div class="btn-group">
           <button onclick="transformText('upper')">UPPERCASE</button>
           <button onclick="transformText('lower')">lowercase</button>
           <button onclick="transformText('title')">Title Case</button>
-          <button class="secondary" onclick="copyText()">Copy Text</button>
+          <button class="secondary" onclick="cleanText('extraSpaces')">Trim Extra Spaces</button>
+          <button class="secondary" onclick="cleanText('emptyLines')">Remove Empty Lines</button>
+          <button class="secondary" onclick="copyElementValue('textInput')">Copy</button>
           <button class="secondary" onclick="clearText()">Clear</button>
         </div>
       </section>
 
       <section class="card">
         <h2>2. Cryptographic Password Generator</h2>
-        <div class="pw-row">
+        <div class="row">
           <input type="text" id="passwordOutput" readonly />
-          <label>Length: <input type="number" id="pwLength" value="16" min="8" max="64" style="width:65px; padding:6px; background:#0f172a; color:#fff; border:1px solid #334155; border-radius:6px;" /></label>
+          <label>Length: <input type="number" id="pwLength" value="16" min="8" max="64" /></label>
           <button onclick="generatePassword()">Generate</button>
-          <button class="secondary" onclick="copyPassword()">Copy</button>
+          <button class="secondary" onclick="copyElementValue('passwordOutput')">Copy</button>
         </div>
+      </section>
+
+      <section class="card">
+        <h2>3. JSON Formatter & Validator</h2>
+        <textarea id="jsonInput" class="code" placeholder='Paste raw JSON here, e.g. {"name":"TextKit","free":true}'></textarea>
+        <div class="btn-group">
+          <button onclick="formatJson(2)">Format (2 Spaces)</button>
+          <button onclick="formatJson(4)">Format (4 Spaces)</button>
+          <button class="secondary" onclick="minifyJson()">Minify</button>
+          <button class="secondary" onclick="copyElementValue('jsonInput')">Copy JSON</button>
+        </div>
+        <div id="jsonStatus" class="status-msg"></div>
+      </section>
+
+      <section class="card">
+        <h2>4. Base64 Encoder & Decoder</h2>
+        <textarea id="base64Input" class="code" placeholder="Enter plain text to encode or Base64 string to decode..."></textarea>
+        <div class="btn-group">
+          <button onclick="encodeBase64()">Encode to Base64</button>
+          <button onclick="decodeBase64()">Decode from Base64</button>
+          <button class="secondary" onclick="copyElementValue('base64Input')">Copy</button>
+        </div>
+        <div id="base64Status" class="status-msg"></div>
+      </section>
+
+      <section class="card">
+        <h2>5. Lorem Ipsum Generator</h2>
+        <div class="row">
+          <label>Paragraphs: <input type="number" id="loremCount" value="3" min="1" max="20" /></label>
+          <button onclick="generateLorem()">Generate Lorem Ipsum</button>
+          <button class="secondary" onclick="copyElementValue('loremOutput')">Copy</button>
+        </div>
+        <textarea id="loremOutput" style="margin-top:12px;" placeholder="Generated placeholder text will appear here..."></textarea>
       </section>
 
       <div class="ad-slot">Advertisement Space (Bottom Banner)</div>
@@ -187,109 +228,19 @@
       <section class="card info-section">
         <h2>Why Use Client-Side Web Utilities?</h2>
         <h3>Complete Data Privacy</h3>
-        <p>Unlike cloud-based text editors or password tools, every calculation on TextKit Online runs directly inside your web browser using local JavaScript and the Web Crypto API. Your text and generated passwords are never transmitted to or stored on any server.</p>
-        <h3>Designed for Writers, Students, and Developers</h3>
-        <p>Whether you are checking essay word limits, formatting titles for articles, or creating high-entropy passwords for new accounts, these lightweight tools load instantly without sign-ups or subscriptions.</p>
+        <p>Every tool on TextKit Online executes locally in your browser using standard JavaScript and the Web Crypto API. Sensitive snippets, JSON payloads, and generated passwords are not uploaded to external servers.</p>
+        <h3>Fast, Lightweight, and Accessible</h3>
+        <p>Built without heavy frameworks or login walls so students, writers, and developers can complete quick tasks immediately on desktop or mobile devices.</p>
       </section>
     </div>
 
-    <!-- HAKKIMIZDA -->
     <div id="about" class="page-section card">
       <h2>About TextKit Online</h2>
-      <p>TextKit Online is an independent collection of fast, privacy-focused browser utilities built to simplify everyday writing, formatting, and digital security tasks.</p>
-      <p>Our goal is to provide clean, distraction-free tools that work immediately on any desktop or mobile device without requiring user accounts, downloads, or data collection.</p>
+      <p>TextKit Online provides practical, browser-based utilities for text cleanup, formatting, placeholder generation, and basic developer data tasks.</p>
+      <p>The project focuses on speed, simplicity, and local browser execution without unnecessary clutter.</p>
     </div>
 
-    <!-- GİZLİLİK POLİTİKASI (AdSense Zorunluluğu) -->
     <div id="privacy" class="page-section card">
       <h2>Privacy Policy</h2>
       <p><strong>Last Updated:</strong> December 2026</p>
-      <p><strong>1. Local Processing:</strong> All text analysis, case conversions, and password generation occur locally within your browser. We do not collect, log, or store any text or passwords you enter or generate on this website.</p>
-      <p><strong>2. Advertising & Cookies:</strong> We may use third-party advertising networks, such as Google AdSense, to display ads. Third-party vendors, including Google, use cookies to serve ads based on a user's prior visits to this website or other websites. Users may opt out of personalized advertising by visiting Google's Ads Settings.</p>
-      <p><strong>3. Analytics:</strong> Standard anonymous traffic metrics (such as page views and browser type) may be collected by hosting providers to maintain site performance and security.</p>
-    </div>
-
-    <!-- İLETİŞİM -->
-    <div id="contact" class="page-section card">
-      <h2>Contact Us</h2>
-      <p>Have a suggestion for a new tool, found a bug, or want to get in touch regarding partnerships?</p>
-      <p>Email us directly at: <strong>[koysurenefe8@gmail.com]</strong></p>
-    </div>
-
-    <footer>
-      <p>
-        <a onclick="showPage('home')">Home</a> |
-        <a onclick="showPage('about')">About</a> |
-        <a onclick="showPage('privacy')">Privacy Policy</a> |
-        <a onclick="showPage('contact')">Contact</a>
-      </p>
-      <p>&copy; 2026 TextKit Online. All processing happens locally in your browser.</p>
-    </footer>
-  </div>
-
-  <script>
-    function showPage(pageId) {
-      document.querySelectorAll('.page-section').forEach(el => el.classList.remove('active'));
-      document.getElementById(pageId).classList.add('active');
-      window.scrollTo(0, 0);
-    }
-
-    const textInput = document.getElementById('textInput');
-
-    function updateStats() {
-      const text = textInput.value;
-      const trimmed = text.trim();
-      const words = trimmed ? trimmed.split(/\s+/).length : 0;
-      const chars = text.length;
-      const noSpace = text.replace(/\s/g, '').length;
-      const minutes = Math.ceil(words / 200);
-
-      document.getElementById('wordCount').textContent = words;
-      document.getElementById('charCount').textContent = chars;
-      document.getElementById('charNoSpace').textContent = noSpace;
-      document.getElementById('readTime').textContent = words === 0 ? '0 min' : minutes + ' min';
-    }
-
-    textInput.addEventListener('input', updateStats);
-
-    function transformText(type) {
-      let val = textInput.value;
-      if (type === 'upper') val = val.toUpperCase();
-      if (type === 'lower') val = val.toLowerCase();
-      if (type === 'title') {
-        val = val.toLowerCase().replace(/(^|\s)\S/g, l => l.toUpperCase());
-      }
-      textInput.value = val;
-      updateStats();
-    }
-
-    function copyText() {
-      navigator.clipboard.writeText(textInput.value);
-    }
-
-    function clearText() {
-      textInput.value = '';
-      updateStats();
-    }
-
-    function generatePassword() {
-      const length = parseInt(document.getElementById('pwLength').value, 10) || 16;
-      const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*()_+-=';
-      const array = new Uint32Array(length);
-      crypto.getRandomValues(array);
-      let pw = '';
-      for (let i = 0; i < length; i++) {
-        pw += chars[array[i] % chars.length];
-      }
-      document.getElementById('passwordOutput').value = pw;
-    }
-
-    function copyPassword() {
-      const pw = document.getElementById('passwordOutput').value;
-      navigator.clipboard.writeText(pw);
-    }
-
-    generatePassword();
-  </script>
-</body>
-</html>
+      <p><strong>1. Local Processing:</strong> Text editing, formatting, Base64 conversions
