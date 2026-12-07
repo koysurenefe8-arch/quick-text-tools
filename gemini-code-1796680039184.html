@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hızlı Metin & Şifre Aracı | Ücretsiz Çevrimiçi Araçlar</title>
+  <meta name="description" content="Ücretsiz kelime sayacı, metin dönüştürücü ve güvenli şifre oluşturucu. Hızlı, sade ve tamamen tarayıcınızda çalışır." />
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-hover: #0284c7;
+      --border: #334155;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 20px;
+    }
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+    header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+    header h1 { margin: 0 0 8px; font-size: 1.8rem; }
+    header p { margin: 0; color: var(--muted); }
+    .ad-slot {
+      background: #0b1120;
+      border: 1px dashed var(--border);
+      color: var(--muted);
+      text-align: center;
+      padding: 14px;
+      border-radius: 8px;
+      margin: 18px 0;
+      font-size: 0.85rem;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    .card h2 { margin-top: 0; font-size: 1.2rem; color: var(--accent); }
+    textarea {
+      width: 100%;
+      min-height: 150px;
+      background: #0f172a;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      font-size: 1rem;
+      resize: vertical;
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 10px;
+      margin: 14px 0;
+    }
+    .stat-box {
+      background: #0f172a;
+      padding: 10px;
+      border-radius: 8px;
+      text-align: center;
+      border: 1px solid var(--border);
+    }
+    .stat-box span {
+      display: block;
+      font-size: 1.4rem;
+      font-weight: bold;
+      color: var(--accent);
+    }
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    button {
+      background: var(--accent);
+      color: #0f172a;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:hover { background: var(--accent-hover); color: #fff; }
+    button.secondary {
+      background: #334155;
+      color: var(--text);
+    }
+    .pw-row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    input[type="text"] {
+      flex: 1;
+      min-width: 220px;
+      background: #0f172a;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px;
+      border-radius: 6px;
+      font-family: monospace;
+      font-size: 1rem;
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 30px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Hızlı Metin & Şifre Aracı</h1>
+      <p>Metin analizi, hızlı dönüştürme ve güvenli şifre oluşturma — tamamen ücretsiz.</p>
+    </header>
+
+    <!-- Üst Reklam Alanı (Onay sonrası AdSense kodu buraya gelir) -->
+    <div class="ad-slot">Reklam Alanı (728x90 / Esnek Banner)</div>
+
+    <!-- Araç 1: Kelime Sayacı ve Metin Düzenleyici -->
+    <section class="card">
+      <h2>1. Kelime Sayacı & Metin Dönüştürücü</h2>
+      <textarea id="textInput" placeholder="Metninizi buraya yazın veya yapıştırın..."></textarea>
+      <div class="stats">
+        <div class="stat-box"><span id="wordCount">0</span>Kelime</div>
+        <div class="stat-box"><span id="charCount">0</span>Karakter</div>
+        <div class="stat-box"><span id="charNoSpace">0</span>Boşluksuz</div>
+        <div class="stat-box"><span id="readTime">0 dk</span>Okuma Süresi</div>
+      </div>
+      <div class="btn-group">
+        <button onclick="transformText('upper')">BÜYÜK HARF</button>
+        <button onclick="transformText('lower')">küçük harf</button>
+        <button onclick="transformText('title')">Başlık Düzeni</button>
+        <button class="secondary" onclick="copyText()">Kopyala</button>
+        <button class="secondary" onclick="clearText()">Temizle</button>
+      </div>
+    </section>
+
+    <!-- Araç 2: Güvenli Şifre Oluşturucu -->
+    <section class="card">
+      <h2>2. Güçlü Şifre Oluşturucu</h2>
+      <div class="pw-row">
+        <input type="text" id="passwordOutput" readonly />
+        <label>Uzunluk: <input type="number" id="pwLength" value="16" min="8" max="64" style="width:60px; padding:6px; background:#0f172a; color:#fff; border:1px solid #334155; border-radius:6px;" /></label>
+        <button onclick="generatePassword()">Yeni Şifre</button>
+        <button class="secondary" onclick="copyPassword()">Kopyala</button>
+      </div>
+    </section>
+
+    <!-- Alt Reklam / Destek Alanı -->
+    <div class="ad-slot">Reklam veya Destek Bağlantısı Alanı</div>
+
+    <footer>
+      <p>Tüm işlemler tarayıcınızda gerçekleşir, verileriniz sunucuya kaydedilmez.</p>
+    </footer>
+  </div>
+
+  <script>
+    const textInput = document.getElementById('textInput');
+
+    function updateStats() {
+      const text = textInput.value;
+      const trimmed = text.trim();
+      const words = trimmed ? trimmed.split(/\s+/).length : 0;
+      const chars = text.length;
+      const noSpace = text.replace(/\s/g, '').length;
+      const minutes = Math.ceil(words / 200);
+
+      document.getElementById('wordCount').textContent = words;
+      document.getElementById('charCount').textContent = chars;
+      document.getElementById('charNoSpace').textContent = noSpace;
+      document.getElementById('readTime').textContent = words === 0 ? '0 dk' : minutes + ' dk';
+    }
+
+    textInput.addEventListener('input', updateStats);
+
+    function transformText(type) {
+      let val = textInput.value;
+      if (type === 'upper') val = val.toLocaleUpperCase('tr-TR');
+      if (type === 'lower') val = val.toLocaleLowerCase('tr-TR');
+      if (type === 'title') {
+        val = val.toLocaleLowerCase('tr-TR').replace(/(^|\s)\S/g, l => l.toLocaleUpperCase('tr-TR'));
+      }
+      textInput.value = val;
+      updateStats();
+    }
+
+    function copyText() {
+      navigator.clipboard.writeText(textInput.value);
+    }
+
+    function clearText() {
+      textInput.value = '';
+      updateStats();
+    }
+
+    function generatePassword() {
+      const length = parseInt(document.getElementById('pwLength').value, 10) || 16;
+      const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*()_+-=';
+      const array = new Uint32Array(length);
+      crypto.getRandomValues(array);
+      let pw = '';
+      for (let i = 0; i < length; i++) {
+        pw += chars[array[i] % chars.length];
+      }
+      document.getElementById('passwordOutput').value = pw;
+    }
+
+    function copyPassword() {
+      const pw = document.getElementById('passwordOutput').value;
+      navigator.clipboard.writeText(pw);
+    }
+
+    generatePassword();
+  </script>
+</body>
+</html>
