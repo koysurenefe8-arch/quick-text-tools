@@ -1,246 +1,99 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TextKit Online — Free Word Counter, JSON Formatter, Base64 & Password Tools</title>
-  <meta name="description" content="Free online word counter, case converter, password generator, JSON formatter, Base64 encoder/decoder, Lorem Ipsum generator, and text cleaner. Runs 100% in your browser." />
-  <style>
-    :root {
-      --bg: #0f172a;
-      --card: #1e293b;
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --accent: #38bdf8;
-      --accent-hover: #0284c7;
-      --border: #334155;
-      --success: #22c55e;
-      --error: #ef4444;
-    }
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-      padding: 20px;
-    }
-    .container { max-width: 900px; margin: 0 auto; }
-    nav {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding-bottom: 16px;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 24px;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-    .logo { font-weight: 800; font-size: 1.3rem; color: var(--accent); text-decoration: none; cursor: pointer; }
-    .nav-links a {
-      color: var(--muted);
-      text-decoration: none;
-      margin-left: 16px;
-      font-size: 0.95rem;
-      cursor: pointer;
-    }
-    .nav-links a:hover { color: var(--text); }
-    header { text-align: center; margin-bottom: 24px; }
-    header h1 { margin: 0 0 8px; font-size: 1.9rem; }
-    header p { margin: 0; color: var(--muted); }
-    .ad-slot {
-      background: #0b1120;
-      border: 1px dashed var(--border);
-      color: var(--muted);
-      text-align: center;
-      padding: 14px;
-      border-radius: 8px;
-      margin: 20px 0;
-      font-size: 0.85rem;
-    }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 22px;
-      margin-bottom: 20px;
-    }
-    .card h2 { margin-top: 0; font-size: 1.25rem; color: var(--accent); }
-    textarea {
-      width: 100%;
-      min-height: 140px;
-      background: #0f172a;
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 12px;
-      font-size: 0.98rem;
-      resize: vertical;
-    }
-    textarea.code { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.92rem; }
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
-      gap: 10px;
-      margin: 14px 0;
-    }
-    .stat-box {
-      background: #0f172a;
-      padding: 10px;
-      border-radius: 8px;
-      text-align: center;
-      border: 1px solid var(--border);
-    }
-    .stat-box span {
-      display: block;
-      font-size: 1.35rem;
-      font-weight: bold;
-      color: var(--accent);
-    }
-    .btn-group { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-    button {
-      background: var(--accent);
-      color: #0f172a;
-      border: none;
-      padding: 9px 14px;
-      border-radius: 6px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    button:hover { background: var(--accent-hover); color: #fff; }
-    button.secondary { background: #334155; color: var(--text); }
-    button.secondary:hover { background: #475569; }
-    .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
-    input[type="text"], input[type="number"] {
-      background: #0f172a;
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 9px 10px;
-      border-radius: 6px;
-      font-size: 0.95rem;
-    }
-    input[type="text"] { flex: 1; min-width: 220px; font-family: monospace; }
-    input[type="number"] { width: 75px; }
-    .status-msg { margin-top: 8px; font-size: 0.9rem; font-weight: 600; }
-    .ok { color: var(--success); }
-    .err { color: var(--error); }
-    .info-section h3 { color: var(--text); margin-bottom: 6px; }
-    .info-section p { color: var(--muted); font-size: 0.95rem; }
-    .page-section { display: none; }
-    .page-section.active { display: block; }
-    footer {
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.85rem;
-      margin-top: 36px;
-      padding-top: 16px;
-      border-top: 1px solid var(--border);
-    }
-    footer a { color: var(--accent); text-decoration: none; margin: 0 8px; cursor: pointer; }
-  </style>
-</head>
-<body>
-  <div class="container">
-    <nav>
-      <a class="logo" onclick="showPage('home')">TextKit Online</a>
-      <div class="nav-links">
-        <a onclick="showPage('home')">Tools</a>
-        <a onclick="showPage('about')">About</a>
-        <a onclick="showPage('privacy')">Privacy Policy</a>
-        <a onclick="showPage('contact')">Contact</a>
-      </div>
-    </nav>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About Us — TextKit Online</title><meta name="description" content="About TextKit Online."><link rel="stylesheet" href="style.css">
+<!-- ADSENSE: paste your AdSense script here -->
+</head><body><div class="container">
+<nav><a class="logo" href="index.html">TextKit Online</a><div class="nav-links"><a href="index.html#tools">Tools</a><a href="guides.html">Guides</a><a href="about.html">About Us</a><a href="privacy.html">Privacy Policy</a><a href="contact.html">Contact</a></div></nav>
+<section class="card" id="a"><h2>About TextKit Online</h2><p>TextKit Online provides practical, browser-based utilities for text cleanup, formatting, placeholder generation and basic developer data tasks.</p><p>The project focuses on speed, simplicity and local browser execution without unnecessary clutter. It is made for students, writers and developers.</p></section>
+<footer><a href="index.html#tools">Tools</a><a href="guides.html">Guides</a><a href="about.html">About Us</a><a href="privacy.html">Privacy Policy</a><a href="contact.html">Contact</a><a href="terms.html">Terms</a><a href="impressum.html">Impressum</a><p>© 2026 TextKit Online</p></footer>
+</div></body></html>
+google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0
 
-    <div id="home" class="page-section active">
-      <header>
-        <h1>Free Online Text, Data & Security Utilities</h1>
-        <p>Instant text formatting, JSON tools, Base64 conversion, Lorem Ipsum, and password generation — 100% client-side.</p>
-      </header>
-
-      <div class="ad-slot">Advertisement Space (Top Banner)</div>
-
-      <section class="card">
-        <h2>1. Word Counter, Case Converter & Text Cleaner</h2>
-        <textarea id="textInput" placeholder="Type or paste your text here..."></textarea>
-        <div class="stats">
-          <div class="stat-box"><span id="wordCount">0</span>Words</div>
-          <div class="stat-box"><span id="charCount">0</span>Characters</div>
-          <div class="stat-box"><span id="charNoSpace">0</span>No Spaces</div>
-          <div class="stat-box"><span id="lineCount">0</span>Lines</div>
-          <div class="stat-box"><span id="readTime">0 min</span>Read Time</div>
-        </div>
-        <div class="btn-group">
-          <button onclick="transformText('upper')">UPPERCASE</button>
-          <button onclick="transformText('lower')">lowercase</button>
-          <button onclick="transformText('title')">Title Case</button>
-          <button class="secondary" onclick="cleanText('extraSpaces')">Trim Extra Spaces</button>
-          <button class="secondary" onclick="cleanText('emptyLines')">Remove Empty Lines</button>
-          <button class="secondary" onclick="copyElementValue('textInput')">Copy</button>
-          <button class="secondary" onclick="clearText()">Clear</button>
-        </div>
-      </section>
-
-      <section class="card">
-        <h2>2. Cryptographic Password Generator</h2>
-        <div class="row">
-          <input type="text" id="passwordOutput" readonly />
-          <label>Length: <input type="number" id="pwLength" value="16" min="8" max="64" /></label>
-          <button onclick="generatePassword()">Generate</button>
-          <button class="secondary" onclick="copyElementValue('passwordOutput')">Copy</button>
-        </div>
-      </section>
-
-      <section class="card">
-        <h2>3. JSON Formatter & Validator</h2>
-        <textarea id="jsonInput" class="code" placeholder='Paste raw JSON here, e.g. {"name":"TextKit","free":true}'></textarea>
-        <div class="btn-group">
-          <button onclick="formatJson(2)">Format (2 Spaces)</button>
-          <button onclick="formatJson(4)">Format (4 Spaces)</button>
-          <button class="secondary" onclick="minifyJson()">Minify</button>
-          <button class="secondary" onclick="copyElementValue('jsonInput')">Copy JSON</button>
-        </div>
-        <div id="jsonStatus" class="status-msg"></div>
-      </section>
-
-      <section class="card">
-        <h2>4. Base64 Encoder & Decoder</h2>
-        <textarea id="base64Input" class="code" placeholder="Enter plain text to encode or Base64 string to decode..."></textarea>
-        <div class="btn-group">
-          <button onclick="encodeBase64()">Encode to Base64</button>
-          <button onclick="decodeBase64()">Decode from Base64</button>
-          <button class="secondary" onclick="copyElementValue('base64Input')">Copy</button>
-        </div>
-        <div id="base64Status" class="status-msg"></div>
-      </section>
-
-      <section class="card">
-        <h2>5. Lorem Ipsum Generator</h2>
-        <div class="row">
-          <label>Paragraphs: <input type="number" id="loremCount" value="3" min="1" max="20" /></label>
-          <button onclick="generateLorem()">Generate Lorem Ipsum</button>
-          <button class="secondary" onclick="copyElementValue('loremOutput')">Copy</button>
-        </div>
-        <textarea id="loremOutput" style="margin-top:12px;" placeholder="Generated placeholder text will appear here..."></textarea>
-      </section>
-
-      <div class="ad-slot">Advertisement Space (Bottom Banner)</div>
-
-      <section class="card info-section">
-        <h2>Why Use Client-Side Web Utilities?</h2>
-        <h3>Complete Data Privacy</h3>
-        <p>Every tool on TextKit Online executes locally in your browser using standard JavaScript and the Web Crypto API. Sensitive snippets, JSON payloads, and generated passwords are not uploaded to external servers.</p>
-        <h3>Fast, Lightweight, and Accessible</h3>
-        <p>Built without heavy frameworks or login walls so students, writers, and developers can complete quick tasks immediately on desktop or mobile devices.</p>
-      </section>
-    </div>
-
-    <div id="about" class="page-section card">
-      <h2>About TextKit Online</h2>
-      <p>TextKit Online provides practical, browser-based utilities for text cleanup, formatting, placeholder generation, and basic developer data tasks.</p>
-      <p>The project focuses on speed, simplicity, and local browser execution without unnecessary clutter.</p>
-    </div>
-
-    <div id="privacy" class="page-section card">
-      <h2>Privacy Policy</h2>
-      <p><strong>Last Updated:</strong> December 2026</p>
-      <p><strong>1. Local Processing:</strong> Text editing, formatting, Base64 conversions
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact — TextKit Online</title><meta name="description" content="Contact TextKit Online."><link rel="stylesheet" href="style.css">
+<!-- ADSENSE: paste your AdSense script here -->
+</head><body><div class="container">
+<nav><a class="logo" href="index.html">TextKit Online</a><div class="nav-links"><a href="index.html#tools">Tools</a><a href="guides.html">Guides</a><a href="about.html">About Us</a><a href="privacy.html">Privacy Policy</a><a href="contact.html">Contact</a></div></nav>
+<section class="card" id="c"><h2>Contact Us</h2><p>Questions, bug reports or tool ideas? Email us at <a href="mailto:[YOUR_EMAIL]">[YOUR_EMAIL]</a>.</p></section>
+<footer><a href="index.html#tools">Tools</a><a href="guides.html">Guides</a><a href="about.html">About Us</a><a href="privacy.html">Privacy Policy</a><a href="contact.html">Contact</a><a href="terms.html">Terms</a><a href="impressum.html">Impressum</a><p>© 2026 TextKit Online</p></footer>
+</div></body></html>
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guides — TextKit Online</title><meta name="description" content="Short guides on writing length, text cleanup, JSON, encoding and passwords."><link rel="stylesheet" href="style.css">
+<!-- ADSENSE: paste your AdSense script here -->
+</head><body><div class="container">
+<nav><a class="logo" href="index.html">TextKit Online</a><div class="nav-links"><a href="index.html#tools">Tools</a><a href="guides.html">Guides</a><a href="about.html">About Us</a><a href="privacy.html">Privacy Policy</a><a href="contact.html">Contact</a></div></nav>
+<h1>Guides</h1><section class="card" id="g0"><h2>How to check the length of your writing</h2><p>Length limits appear everywhere: essays, job applications, product descriptions and social posts. First find out whether the limit counts words or characters, and whether spaces are included. The word counter shows all three, so you can match the rule exactly.</p><p>If you are over the limit, cut repeated ideas first, then filler such as “really”, “very” and “in order to”. Reading the text aloud helps you spot sentences that can be split or removed.</p></section><section class="card" id="g1"><h2>Cleaning up text copied from a PDF</h2><p>Copied text often arrives with double spaces and blank lines. Use Trim Extra Spaces, then Remove Empty Lines. Check names, numbers and hyphenated words by hand, because copying can break them.</p></section><section class="card" id="g2"><h2>JSON basics and common mistakes</h2><p>JSON stores data as objects in curly braces and arrays in square brackets. Keys and strings need double quotes.</p><p>Wrong: <code>{name: 'Ada',}</code><br>Right: <code>{"name": "Ada"}</code></p><p>Formatting makes nested data readable; minifying removes spaces to make it smaller.</p></section><section class="card" id="g3"><h2>Base64 and URL encoding: which one?</h2><p>Base64 turns data into a limited set of characters, useful in data URIs and email attachments. URL encoding replaces characters that have a special meaning in web addresses, such as spaces, “&amp;” and “?”. Neither one hides or protects information.</p></section><section class="card" id="g4"><h2>Password habits that help</h2><p>Never reuse a password across sites. A password manager can remember long random ones for you. Turn on two-factor authentication where it is offered, especially for email, since email is used to reset other accounts.</p></section>
+<footer><a href="index.html#tools">Tools</a><a href="guides.html">Guides</a><a href="about.html">About Us</a><a href="privacy.html">Privacy Policy</a><a href="contact.html">Contact</a><a href="terms.html">Terms</a><a href="impressum.html">Impressum</a><p>© 2026 TextKit Online</p></footer>
+</div></body></html>
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Impressum — TextKit Online</title><meta name="description" content="Impressum / legal notice."><link rel="stylesheet" href="style.css">
+<!-- ADSENSE: paste your AdSense script here -->
+</head><body><div class="container">
+<nav><a class="logo" href="index.html">TextKit Online</a><div class="nav-links"><a href="index.html#tools">Tools</a><a href="guides.html">Guides</a><a href="about.html">About Us</a><a href="privacy.html">Privacy Policy</a><a href="contact.html">Contact</a></div></nav>
+<section class="card" id="i"><h2>Impressum (Legal Notice)</h2><p>Angaben gemäß § 5 DDG</p><p>[YOUR_NAME]<br>[STREET]<br>[POSTCODE CITY]<br>Deutschland</p><p>E-Mail: <a href="mailto:[YOUR_EMAIL]">[YOUR_EMAIL]</a><br>Telefon: [PHONE]</p></section>
+<footer><a href="index.html#tools">Tools</a><a href="guides.html">Guides</a><a href="about.html">About Us</a><a href="privacy.html">Privacy Policy</a><a href="contact.html">Contact</a><a href="terms.html">Terms</a><a href="impressum.html">Impressum</a><p>© 2026 TextKit Online</p></footer>
+</div></body></html>
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TextKit Online — Free Word Counter, JSON, Base64 &amp; Password Tools</title><meta name="description" content="Free word counter, case converter, password generator, JSON formatter, Base64 and Lorem Ipsum tools."><link rel="stylesheet" href="style.css">
+<!-- ADSENSE: paste your AdSense script here -->
+</head><body><div class="container">
+<nav><a class="logo" href="index.html">TextKit Online</a><div class="nav-links"><a href="index.html#tools">Tools</a><a href="guides.html">Guides</a><a href="about.html">About Us</a><a href="privacy.html">Privacy Policy</a><a href="contact.html">Contact</a></div></nav>
+<header id="tools"><h1>Free Online Text, Data &amp; Security Utilities</h1><p>Everything runs in your browser.</p><p><a href="#words">Word Counter</a> | <a href="#pass">Passwords</a> | <a href="#json">JSON</a> | <a href="#b64">Base64</a> | <a href="#lorem">Lorem Ipsum</a> | <a href="#lines">Line Sorter</a> | <a href="#url">URL Encoder</a> | <a href="#uuid">UUID</a></p></header><section class="card" id="words"><h2>Word Counter, Case Converter &amp; Text Cleaner</h2><textarea id="t" class="code" placeholder="Type or paste your text here" aria-label="Type or paste your text here"></textarea><p id="stats" aria-live="polite"></p><div class="row"><button onclick="up()">UPPERCASE</button><button onclick="low()">lowercase</button><button onclick="ttl()">Title Case</button><button onclick="trim()">Trim Extra Spaces</button><button onclick="empty()">Remove Empty Lines</button><button onclick="copy('t')">Copy</button><button onclick="set('t','')">Clear</button></div></section><section class="card" id="pass"><h2>Password Generator</h2><div class="row"><input id="pw" readonly aria-label="Password"><label>Length <input type="number" id="len" value="16" min="8" max="64"></label><button onclick="gen()">Generate</button><button onclick="copy('pw')">Copy</button></div></section><section class="card" id="json"><h2>JSON Formatter &amp; Validator</h2><textarea id="j" class="code" placeholder="Paste JSON here" aria-label="Paste JSON here"></textarea><div class="row"><button onclick="fmt(2)">Format (2 spaces)</button><button onclick="fmt(4)">Format (4 spaces)</button><button onclick="fmt(0)">Minify</button><button onclick="copy('j')">Copy</button></div><p id="js"></p></section><section class="card" id="b64"><h2>Base64 Encoder &amp; Decoder</h2><textarea id="b" class="code" placeholder="Text or Base64" aria-label="Text or Base64"></textarea><div class="row"><button onclick="enc()">Encode</button><button onclick="dec()">Decode</button><button onclick="copy('b')">Copy</button></div><p id="bs"></p></section><section class="card" id="lorem"><h2>Lorem Ipsum Generator</h2><div class="row"><label>Paragraphs <input type="number" id="n" value="3" min="1" max="20"></label><button onclick="lorem()">Generate</button><button onclick="copy('l')">Copy</button></div><textarea id="l" class="code" placeholder="Placeholder text appears here" aria-label="Placeholder text appears here"></textarea></section><section class="card" id="lines"><h2>Line Sorter &amp; Duplicate Remover</h2><textarea id="s" class="code" placeholder="One item per line" aria-label="One item per line"></textarea><div class="row"><button onclick="ln(a=>a.sort((x,y)=>x.localeCompare(y)))">Sort A–Z</button><button onclick="ln(a=>a.reverse())">Reverse</button><button onclick="ln(a=>[...new Set(a)])">Remove Duplicates</button><button onclick="copy('s')">Copy</button></div></section><section class="card" id="url"><h2>URL Encoder &amp; Decoder</h2><textarea id="u" class="code" placeholder="Text or encoded URL part" aria-label="Text or encoded URL part"></textarea><div class="row"><button onclick="url(encodeURIComponent)">Encode</button><button onclick="url(decodeURIComponent)">Decode</button><button onclick="copy('u')">Copy</button></div><p id="us"></p></section><section class="card" id="uuid"><h2>UUID Generator</h2><div class="row"><input id="id" size="40" readonly aria-label="UUID"><button onclick="$('id').value=crypto.randomUUID()">Generate</button><button onclick="copy('id')">Copy</button></div></section><script>function ln(f){$('s').value=f($('s').value.split('\n')).join('\n')}
+function url(f){try{$('u').value=f($('u').value);$('us').textContent=''}catch(e){$('us').textContent='This is not a valid encoded string.'}}</script><section class="card" id="why"><h2>Why use browser-based tools?</h2><p><b>Privacy:</b> the text, JSON and passwords you enter into the tools are processed on your device and are not uploaded by them.</p><p><b>Speed:</b> no login and no heavy frameworks, on desktop or mobile.</p></section><section class="card" id="faq"><h2>How to use the tools</h2><h3>How are words and reading time counted?</h3><p>Words are groups of characters separated by spaces or line breaks. Reading time assumes about 200 words per minute, so treat it as an estimate.</p><h3>Why is my JSON invalid?</h3><p>Common causes are trailing commas, single quotes, unquoted keys and comments. The validator shows the browser’s error message to help you find the spot.</p><h3>Is Base64 encryption?</h3><p>No. Anyone can decode it, so never use it to protect secrets.</p><h3>What makes a strong password?</h3><p>Use a long, unique password for every account and keep it in a password manager.</p></section><script>
+const $=i=>document.getElementById(i),set=(i,v)=>{$(i).value=v;count()};
+function count(){const s=$('t').value,w=(s.trim().match(/\S+/g)||[]).length;$('stats').textContent=`Words: ${w} | Characters: ${s.length} | No spaces: ${s.replace(/\s/g,'').length} | Lines: ${s?s.split('\n').length:0} | Read time: ${Math.ceil(w/200)} min`}
+$('t').oninput=count;count();
+const v=()=>$('t').value,up=()=>set('t',v().toUpperCase()),low=()=>set('t',v().toLowerCase()),
+ttl=()=>set('t',v().toLowerCase().replace(/(^|\s)(\p{L})/gu,(m,a,b)=>a+b.toUpperCase())),
+trim=()=>set('t',v().replace(/[ \t]+/g,' ').replace(/^ | $/gm,'')),empty=()=>set('t',v().split('\n').filter(x=>x.trim()).join('\n'));
+function copy(i){navigator.clipboard.writeText($(i).value)}
+function rnd(n){const a=new Uint32Array(1),max=2**32-(2**32%n);do crypto.getRandomValues(a);while(a[0]>=max);return a[0]%n}
+function gen(){const c='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*()-_=+',n=Math.min(64,Math.max(8,+$('len').value||16));$('pw').value=Array.from({length:n},()=>c[rnd(c.length)]).join('')}
+gen();
+function fmt(n){try{$('j').value=JSON.stringify(JSON.parse($('j').value),null,n);$('js').textContent='Valid JSON'}catch(e){$('js').textContent='Invalid JSON: '+e.message}}
+function enc(){$('b').value=btoa(Array.from(new TextEncoder().encode($('b').value),x=>String.fromCharCode(x)).join(''));$('bs').textContent='Encoded'}
+function dec(){try{$('b').value=new TextDecoder('utf-8',{fatal:true}).decode(Uint8Array.from(atob($('b').value.trim()),c=>c.charCodeAt(0)));$('bs').textContent='Decoded'}catch(e){$('bs').textContent='This is not valid Base64 text.'}}
+function lorem(){const p='Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.';$('l').value=Array(Math.min(20,Math.max(1,+$('n').value||3))).fill(p).join('\n\n')}
+</script>
+<footer><a href="index.html#tools">Tools</a><a href="guides.html">Guides</a><a href="about.html">About Us</a><a href="privacy.html">Privacy Policy</a><a href="contact.html">Contact</a><a href="terms.html">Terms</a><a href="impressum.html">Impressum</a><p>© 2026 TextKit Online</p></footer>
+</div></body></html>
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy — TextKit Online</title><meta name="description" content="How TextKit Online handles data."><link rel="stylesheet" href="style.css">
+<!-- ADSENSE: paste your AdSense script here -->
+</head><body><div class="container">
+<nav><a class="logo" href="index.html">TextKit Online</a><div class="nav-links"><a href="index.html#tools">Tools</a><a href="guides.html">Guides</a><a href="about.html">About Us</a><a href="privacy.html">Privacy Policy</a><a href="contact.html">Contact</a></div></nav>
+<section class="card" id="p"><h2>Privacy Policy</h2><p>Last updated: December 2026</p>
+<h3>Controller</h3><p>Efe Köysüren, Rennesstr. 39 Erlangen Deutschland, <a href="mailto:[YOUR_EMAIL]">koysurenefe8@gmail.com</a></p>
+<h3>Local processing</h3><p>Text, JSON, Base64 input and passwords are processed in your browser. The tools do not send or store them.</p>
+<h3>Hosting and email</h3><p>Our host, GitHub Pages (GitHub, Inc., USA), processes technical data such as IP address, browser type and request time in server logs to deliver and secure the site (Art. 6(1)(f) GDPR). If you email us, we use your message to answer it.</p>
+<h3>Advertising (Google AdSense)</h3><p>Third-party vendors, including Google, use cookies to serve ads based on your prior visits to this and other websites. Google and its partners may also use web beacons, IP addresses and similar identifiers. You can turn off personalised ads in <a href="https://adssettings.google.com">Google Ads Settings</a> or at <a href="https://www.aboutads.info">aboutads.info</a>. See <a href="https://policies.google.com/technologies/partner-sites">how Google uses data from partner sites</a>.</p>
+<h3>Consent</h3><p>Visitors in the EEA, UK and Switzerland are asked for consent through a consent message and can change or withdraw it at any time. Data may be transferred outside the EEA, including to the USA.</p>
+<h3>Your rights</h3><p>You may request access, correction, deletion, restriction or portability of your data, object to processing, and complain to a data protection authority.</p></section>
+<footer><a href="index.html#tools">Tools</a><a href="guides.html">Guides</a><a href="about.html">About Us</a><a href="privacy.html">Privacy Policy</a><a href="contact.html">Contact</a><a href="terms.html">Terms</a><a href="impressum.html">Impressum</a><p>© 2026 TextKit Online</p></footer>
+</div></body></html>
+:root{--bg:#0f172a;--card:#1e293b;--text:#f1f5f9;--muted:#94a3b8;--accent:#38bdf8;--border:#334155}
+*{box-sizing:border-box;font-family:system-ui,sans-serif}body{margin:0;background:var(--bg);color:var(--text);line-height:1.6;padding:20px}
+.container{max-width:900px;margin:0 auto}a{color:var(--accent)}
+nav{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;border-bottom:1px solid var(--border);padding-bottom:16px;margin-bottom:24px}
+.logo{font-weight:800;font-size:1.3rem;text-decoration:none}.nav-links a{color:var(--muted);text-decoration:none;margin-right:14px}
+h1,header{text-align:center}h2{color:var(--accent);font-size:1.25rem;margin-top:0}p,li{color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:22px;margin-bottom:20px}
+textarea,input{background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:10px;font-size:.95rem}
+textarea{width:100%;min-height:140px;resize:vertical}.code,#pw{font-family:monospace}#pw{flex:1;min-width:220px}input[type=number]{width:80px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+button{background:var(--accent);color:var(--bg);border:0;border-radius:6px;padding:9px 14px;font-weight:600;cursor:pointer}
+footer{text-align:center;border-top:1px solid var(--border);padding-top:16px}footer a{margin:0 8px}
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terms of Use — TextKit Online</title><meta name="description" content="Terms of use."><link rel="stylesheet" href="style.css">
+<!-- ADSENSE: paste your AdSense script here -->
+</head><body><div class="container">
+<nav><a class="logo" href="index.html">TextKit Online</a><div class="nav-links"><a href="index.html#tools">Tools</a><a href="guides.html">Guides</a><a href="about.html">About Us</a><a href="privacy.html">Privacy Policy</a><a href="contact.html">Contact</a></div></nav>
+<section class="card" id="t"><h2>Terms of Use</h2><p>The tools are free and provided as is, without a guarantee of accuracy or availability. Check results before relying on them and keep a copy of important data. Do not misuse or disrupt the site. Statutory liability remains unaffected.</p></section>
+<footer><a href="index.html#tools">Tools</a><a href="guides.html">Guides</a><a href="about.html">About Us</a><a href="privacy.html">Privacy Policy</a><a href="contact.html">Contact</a><a href="terms.html">Terms</a><a href="impressum.html">Impressum</a><p>© 2026 TextKit Online</p></footer>
+</div></body></html>
